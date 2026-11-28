@@ -483,6 +483,16 @@ if (!htaccess.includes(pdfRule) || !htaccess.includes(pdfCond)) failures.push(".
 if (!(htaccess.indexOf(pdfCond) < htaccess.indexOf(pdfRule) && htaccess.indexOf(pdfRule) < cleanUrlRuleAt)) {
   failures.push(".htaccess: claim-prep PDF rule must stay before the clean-URL rewrite");
 }
+const thanksSlashRule = "RewriteRule ^(.+)/$ /$1.html [R=301,L,QSA]";
+const startSlashRule = "RewriteRule ^start/$ /start [R=301,L,QSA]";
+if (!htaccess.includes(thanksSlashRule)) failures.push(".htaccess: missing trailing-slash to .html redirect");
+if (!htaccess.includes(startSlashRule)) failures.push(".htaccess: missing /start/ to /start redirect");
+if (!(htaccess.indexOf(startSlashRule) < htaccess.indexOf(thanksSlashRule) && htaccess.indexOf(thanksSlashRule) < cleanUrlRuleAt)) {
+  failures.push(".htaccess: trailing-slash redirects must stay before the clean-URL rewrite");
+}
+if (!(htaccess.indexOf(pdfRule) < htaccess.indexOf(thanksSlashRule))) {
+  failures.push(".htaccess: claim-prep PDF rule must stay before the trailing-slash redirects");
+}
 if (!robots.includes("Disallow: /static/AV-firearm-insurance-claim-prep-checklist.pdf")) {
   failures.push("robots.txt: claim-prep PDF is not disallowed");
 }

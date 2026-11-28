@@ -28,6 +28,14 @@ RewriteRule ^legal-new\.html$ /legal.html [R=301,L]
 RewriteCond %{HTTP_COOKIE} !av_claim_prep=1
 RewriteRule ^static/AV-firearm-insurance-claim-prep-checklist\.pdf$ - [F,L]
 
+# A trailing slash on an extensionless .html page is not a directory.
+# The clean-URL rule below would rewrite "page/" to "page/.html" and 500.
+# /start/ goes to its canonical /start; other pages go to the .html URL.
+RewriteRule ^start/$ /start [R=301,L,QSA]
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+)/$ /$1.html [R=301,L,QSA]
+
 # Serve .html files without extension
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
