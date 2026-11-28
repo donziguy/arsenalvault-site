@@ -56,6 +56,30 @@ includeSoftwareApplication: true
         "@type": "Answer",
         "text": "Yes. All data is encrypted at rest using per-user encryption keys and in transit via TLS. We never share your information with third parties."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "Do Free or Basic include PDF insurance reports?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Free and Basic include serials, photos, and CSV export you can use for a claim. The insurance-ready PDF, with serials, photos, and values in one report, is on Pro and Ultimate."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What are Vault Members?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Vault Members are trusted people you invite to view or help manage your collection: a spouse, co-owner, or family member. They sign in with their own free Arsenal Vault account. Free has no member seats. Basic includes 1 member, Pro includes up to 5, and Ultimate includes up to 10. Sharing is turned off while Private Vault is on."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do vault members have to buy their own plan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Members do not pay a separate subscription. Your plan covers every seat included with it, with no extra fee per person."
+      }
     }
   ]
 }
@@ -99,9 +123,10 @@ includeSoftwareApplication: true
                         <li class="flex items-center gap-3 text-gray-600"><i class="bi bi-check-lg text-av-gold text-xl"></i><span>3 photos and 3 documents</span></li>
                         <li class="flex items-center gap-3 text-gray-600"><i class="bi bi-check-lg text-av-gold text-xl"></i><span>Serial numbers, purchase details, and notes</span></li>
                         <li class="flex items-center gap-3 text-gray-600"><i class="bi bi-check-lg text-av-gold text-xl"></i><span>CSV export</span></li>
-                        <li class="flex items-center gap-3 text-gray-600"><i class="bi bi-check-lg text-av-gold text-xl"></i><span>Ammunition and maintenance tracking</span></li>
+                        <li class="flex items-center gap-3 text-gray-600"><i class="bi bi-check-lg text-av-gold text-xl"></i><span>Ammunition tracking</span></li>
+                        <li class="flex items-center gap-3 text-gray-400"><i class="bi bi-x-lg text-gray-300 text-xl"></i><span>Maintenance logs</span></li>
                         <li class="flex items-center gap-3 text-gray-400"><i class="bi bi-x-lg text-gray-300 text-xl"></i><span>PDF insurance reports</span></li>
-                        <li class="flex items-center gap-3 text-gray-400"><i class="bi bi-x-lg text-gray-300 text-xl"></i><span>Vault sharing</span></li>
+                        <li class="flex items-center gap-3 text-gray-400"><i class="bi bi-x-lg text-gray-300 text-xl"></i><span>Vault members</span></li>
                         <li class="flex items-center gap-3 text-gray-400"><i class="bi bi-x-lg text-gray-300 text-xl"></i><span>Reloading tools</span></li>
                     </ul>
                     <a href="https://app.arsenalvault.com/register?utm_source=arsenalvault.com&utm_medium=site_cta&utm_campaign=free_account" class="block w-full text-center border-2 border-av-gold text-av-gold py-3 rounded-xl font-semibold hover:bg-av-gold hover:text-av-dark transition">Start free</a>
@@ -122,7 +147,7 @@ includeSoftwareApplication: true
                         <li class="flex items-center gap-3 text-gray-600"><i class="bi bi-check-lg text-av-gold text-xl"></i><span>Unlimited photos and documents</span></li>
                         <li class="flex items-center gap-3 text-gray-600"><i class="bi bi-check-lg text-av-gold text-xl"></i><span>CSV export</span></li>
                         <li class="flex items-center gap-3 text-gray-600"><i class="bi bi-check-lg text-av-gold text-xl"></i><span>Ammunition and maintenance tracking</span></li>
-                        <li class="flex items-center gap-3 text-gray-600"><i class="bi bi-check-lg text-av-gold text-xl"></i><span><strong>1 vault member</strong></span></li>
+                        <li class="flex items-center gap-3 text-gray-600"><i class="bi bi-check-lg text-av-gold text-xl"></i><span><strong>1 vault member included, no extra charge</strong></span></li>
                         <li class="flex items-center gap-3 text-gray-400"><i class="bi bi-x-lg text-gray-300 text-xl"></i><span>PDF insurance reports</span></li>
                         <li class="flex items-center gap-3 text-gray-600"><i class="bi bi-check-lg text-av-gold text-xl"></i><span>Private Vault add-on (${{ pricing.privateVault.monthly }}/mo or ${{ pricing.privateVault.yearly }}/yr)</span></li>
                         <li class="flex items-center gap-3 text-gray-400"><i class="bi bi-x-lg text-gray-300 text-xl"></i><span>Reloading tools</span></li>
@@ -145,7 +170,7 @@ includeSoftwareApplication: true
                         <li class="flex items-center gap-3 text-gray-300"><i class="bi bi-check-lg text-av-gold text-xl"></i><span>Everything in Basic</span></li>
                         <li class="flex items-center gap-3 text-gray-300"><i class="bi bi-check-lg text-av-gold text-xl"></i><span><strong class="text-white">Unlimited firearms</strong></span></li>
                         <li class="flex items-center gap-3 text-gray-300"><i class="bi bi-check-lg text-av-gold text-xl"></i><span>Insurance-ready PDF reports with serials, photos, and values</span></li>
-                        <li class="flex items-center gap-3 text-gray-300"><i class="bi bi-check-lg text-av-gold text-xl"></i><span>Up to <strong class="text-white">5 members</strong></span></li>
+                        <li class="flex items-center gap-3 text-gray-300"><i class="bi bi-check-lg text-av-gold text-xl"></i><span>Up to <strong class="text-white">5 members included, no extra charge</strong></span></li>
                         <li class="flex items-center gap-3 text-gray-300"><i class="bi bi-check-lg text-av-gold text-xl"></i><span>Reloading tools</span></li>
                         <li class="flex items-center gap-3 text-gray-300"><i class="bi bi-check-lg text-av-gold text-xl"></i><span>Automated cloud backup</span></li>
                         <li class="flex items-center gap-3 text-gray-300"><i class="bi bi-check-lg text-av-gold text-xl"></i><span>Private Vault add-on (${{ pricing.privateVault.monthly }}/mo or ${{ pricing.privateVault.yearly }}/yr)</span></li>
@@ -168,7 +193,7 @@ includeSoftwareApplication: true
                         <li class="flex items-center gap-3 text-gray-600"><i class="bi bi-check-lg text-av-gold text-xl"></i><span>Everything in Pro</span></li>
                         <li class="flex items-center gap-3 text-gray-600"><i class="bi bi-check-lg text-av-gold text-xl"></i><span><strong>Unlimited firearms</strong></span></li>
                         <li class="flex items-center gap-3 text-gray-600"><i class="bi bi-check-lg text-av-gold text-xl"></i><span>Insurance-ready PDF reports</span></li>
-                        <li class="flex items-center gap-3 text-gray-600"><i class="bi bi-check-lg text-av-gold text-xl"></i><span>Up to <strong>10 members</strong></span></li>
+                        <li class="flex items-center gap-3 text-gray-600"><i class="bi bi-check-lg text-av-gold text-xl"></i><span>Up to <strong>10 members included, no extra charge</strong></span></li>
                         <li class="flex items-center gap-3 text-gray-600"><i class="bi bi-check-lg text-av-gold text-xl"></i><span><strong>Private Vault included</strong></span></li>
                     </ul>
                     <a href="https://app.arsenalvault.com/pricing?utm_source=arsenalvault.com&utm_medium=pricing_ultimate&utm_campaign=cloud_plans" class="block w-full text-center border-2 border-av-gold text-av-gold py-3 rounded-xl font-semibold hover:bg-av-gold hover:text-av-dark transition">Choose Ultimate</a>
@@ -176,6 +201,7 @@ includeSoftwareApplication: true
                 </div>
             </div>
             <p class="text-center text-gray-500 text-sm mt-10">Add-on: Private Vault for Basic or Pro, ${{ pricing.privateVault.monthly }}/mo or ${{ pricing.privateVault.yearly }}/yr.</p>
+            <p class="text-center text-gray-600 text-sm mt-3 max-w-2xl mx-auto">Vault members are included in your plan. A spouse or co-owner signs in with a free Arsenal Vault account and does not pay a separate subscription.</p>
         </div>
     </section>
 
@@ -345,11 +371,11 @@ includeSoftwareApplication: true
                             <td class="text-center py-4 px-4">Unlimited</td>
                         </tr>
                         <tr class="border-b border-gray-100">
-                            <td class="py-4 px-4">Vault Members</td>
-                            <td class="text-center py-4 px-4">0</td>
-                            <td class="text-center py-4 px-4">1</td>
-                            <td class="text-center py-4 px-4 font-semibold text-av-gold">5</td>
-                            <td class="text-center py-4 px-4">Up to 10</td>
+                            <td class="py-4 px-4">Vault members (included, no extra charge)</td>
+                            <td class="text-center py-4 px-4">None</td>
+                            <td class="text-center py-4 px-4">1 included</td>
+                            <td class="text-center py-4 px-4 font-semibold text-av-gold">5 included</td>
+                            <td class="text-center py-4 px-4">Up to 10 included</td>
                         </tr>
                         <tr class="border-b border-gray-100">
                             <td class="py-4 px-4">Ammunition Tracking</td>
@@ -360,7 +386,7 @@ includeSoftwareApplication: true
                         </tr>
                         <tr class="border-b border-gray-100">
                             <td class="py-4 px-4">Maintenance Logs</td>
-                            <td class="text-center py-4 px-4"><i class="bi bi-check-lg text-av-gold text-xl"></i></td>
+                            <td class="text-center py-4 px-4"><i class="bi bi-x-lg text-gray-300 text-xl"></i></td>
                             <td class="text-center py-4 px-4"><i class="bi bi-check-lg text-av-gold text-xl"></i></td>
                             <td class="text-center py-4 px-4"><i class="bi bi-check-lg text-av-gold text-xl"></i></td>
                             <td class="text-center py-4 px-4"><i class="bi bi-check-lg text-av-gold text-xl"></i></td>
@@ -452,12 +478,16 @@ includeSoftwareApplication: true
                     <p class="text-gray-600">No. Arsenal Vault is not the App Store app named Arsenal Tracker. Arsenal Vault is a separate product: a cloud app you use in a browser, including your phone, free forever for up to 5 firearms, plus an optional Windows desktop edition.</p>
                 </div>
                 <div class="bg-white rounded-xl p-6 border border-gray-200">
-                    <h3 class="font-semibold text-gray-900 mb-2">Does Free include PDF insurance reports?</h3>
-                    <p class="text-gray-600">No. Free forever for up to 5 firearms includes serials, photos, and CSV export you can use for a claim. The insurance-ready PDF is on Pro and Ultimate.</p>
+                    <h3 class="font-semibold text-gray-900 mb-2">Do Free or Basic include PDF insurance reports?</h3>
+                    <p class="text-gray-600">No. Free and Basic include serials, photos, and CSV export you can use for a claim. The insurance-ready PDF, with serials, photos, and values in one report, is on Pro and Ultimate.</p>
                 </div>
                 <div class="bg-white rounded-xl p-6 border border-gray-200">
                     <h3 class="font-semibold text-gray-900 mb-2">What are Vault Members?</h3>
-                    <p class="text-gray-600">Vault Members are trusted people you invite to view or help manage your collection: a co-owner, spouse, or trusted family member. The owner's plan covers all members. Pro includes up to 5 members. Ultimate includes up to 10.</p>
+                    <p class="text-gray-600">Vault Members are trusted people you invite to view or help manage your collection: a spouse, co-owner, or family member. They sign in with their own free Arsenal Vault account. Free has no member seats. Basic includes 1 member, Pro includes up to 5, and Ultimate includes up to 10. Sharing is turned off while Private Vault is on.</p>
+                </div>
+                <div class="bg-white rounded-xl p-6 border border-gray-200">
+                    <h3 class="font-semibold text-gray-900 mb-2">Do vault members have to buy their own plan?</h3>
+                    <p class="text-gray-600">No. Members do not pay a separate subscription. Your plan covers every seat included with it, with no extra fee per person.</p>
                 </div>
                 <div class="bg-white rounded-xl p-6 border border-gray-200">
                     <h3 class="font-semibold text-gray-900 mb-2">What is Private Vault?</h3>
@@ -473,7 +503,7 @@ includeSoftwareApplication: true
                 </div>
                 <div class="bg-white rounded-xl p-6 border border-gray-200">
                     <h3 class="font-semibold text-gray-900 mb-2">What is the difference between Cloud and Desktop?</h3>
-                    <p class="text-gray-600">Cloud is free forever for up to 5 firearms and works in a browser, including your phone. Paid Cloud plans add unlimited firearms, sharing, and PDF reports. Desktop is a Windows annual license that renews yearly, and data stays on your machine. Desktop is not the Cloud free plan.</p>
+                    <p class="text-gray-600">Cloud is free forever for up to 5 firearms and works in a browser, including your phone. Paid Cloud plans add unlimited firearms. Basic includes 1 vault member. Pro and Ultimate add more members and the insurance-ready PDF. Desktop is a Windows annual license that renews yearly, and data stays on your machine. Desktop is not the Cloud free plan.</p>
                 </div>
                 <div class="bg-white rounded-xl p-6 border border-gray-200">
                     <h3 class="font-semibold text-gray-900 mb-2">What payment methods do you accept?</h3>
