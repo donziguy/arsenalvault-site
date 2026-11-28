@@ -1,0 +1,149 @@
+---
+layout: layouts/base.njk
+---
+{% set utmCampaign = slug | replace("-", "_") %}
+{% set registerBase = "https://app.arsenalvault.com/register?utm_source=help&utm_medium=cta&utm_campaign=" + utmCampaign %}
+<script type="application/ld+json">
+{{ steps | howToJsonLd(h1, canonical, description) | safe }}
+</script>
+<script type="application/ld+json">
+{{ h1 | breadcrumbJsonLd(canonical) | safe }}
+</script>
+{% if faq and faq.length %}
+<script type="application/ld+json">
+{{ faq | faqJsonLd | safe }}
+</script>
+{% endif %}
+<style>
+    .guide-step ul { list-style: disc; padding-left: 1.5rem; margin: 0.5rem 0 1rem; }
+    .guide-step ol { list-style: decimal; padding-left: 1.5rem; margin: 0.5rem 0 1rem; }
+    .guide-step li { margin-bottom: 0.35rem; }
+    .guide-step p { margin-bottom: 0.75rem; line-height: 1.7; }
+    .guide-step a, .guide-extra a, .guide-faq a { color: #B8962E; text-decoration: underline; }
+    .guide-step code, .guide-extra code { background: #F3F4F6; border-radius: 0.25rem; padding: 0.1rem 0.35rem; font-size: 0.875em; }
+    .guide-extra h2 { font-size: 1.5rem; font-weight: 700; color: #111827; margin: 2rem 0 0.75rem; }
+    .guide-extra p { margin-bottom: 0.75rem; line-height: 1.7; }
+    .guide-extra ul { list-style: disc; padding-left: 1.5rem; margin: 0.5rem 0 1rem; }
+    .guide-extra li { margin-bottom: 0.35rem; }
+    .guide-extra table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.95rem; }
+    .guide-extra th, .guide-extra td { border: 1px solid #E5E7EB; padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
+    .guide-extra th { background: #F9FAFB; }
+</style>
+
+<header class="gradient-dark py-14">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav class="flex items-center flex-wrap gap-2 text-sm text-gray-400 mb-4" aria-label="Breadcrumb">
+            <a href="/support.html" class="hover:text-av-gold">Help Center</a>
+            <i class="bi bi-chevron-right text-xs"></i>
+            <span class="text-gray-300">{{ shortName or h1 }}</span>
+        </nav>
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+            <span class="bg-av-gold/15 border border-av-gold/40 text-av-gold text-xs font-semibold px-2.5 py-1 rounded-full">{{ plan }}</span>
+            <span class="bg-white/10 text-gray-300 text-xs font-medium px-2.5 py-1 rounded-full">Cloud app</span>
+        </div>
+        <h1 class="text-3xl lg:text-4xl font-display font-bold text-white mb-4">{{ h1 }}</h1>
+        <p class="text-gray-300 text-lg mb-6">{{ intro | safe }}</p>
+        <a href="{{ registerBase | safe }}&utm_content=header" class="inline-block gradient-gold text-av-dark px-6 py-2.5 rounded-lg font-semibold text-sm hover:opacity-90 transition mb-5">Start free, up to 5 firearms</a>
+        <p class="text-sm text-gray-400">Checked against the app on {{ updated }}.</p>
+    </div>
+</header>
+
+<main class="py-12">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        {% if before and before.length %}
+        <section class="bg-amber-50 border border-amber-200 rounded-xl p-6 mb-10">
+            <h2 class="font-semibold text-amber-900 mb-2 font-body text-lg">Before you start</h2>
+            <ul class="list-disc pl-6 space-y-1 text-amber-900 text-sm">
+                {% for item in before %}<li>{{ item | safe }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+
+        <ol class="space-y-10 list-none p-0">
+            {% for step in steps %}
+            <li id="step-{{ loop.index }}" class="guide-step flex gap-4">
+                <div class="flex-shrink-0 w-10 h-10 rounded-full gradient-gold text-av-dark font-bold flex items-center justify-center" aria-hidden="true">{{ loop.index }}</div>
+                <div class="min-w-0 flex-1 text-gray-700">
+                    <h2 class="text-xl font-display font-bold text-gray-900 mb-2">{{ step.title }}</h2>
+                    {{ step.body | safe }}
+                    {% if step.shot %}
+                    {% set shotImage = helpCenter.screenshots[step.shot.id] %}
+                    {% if shotImage %}
+                    <figure class="mt-4">
+                        <img src="{{ shotImage.src }}" width="{{ shotImage.width }}" height="{{ shotImage.height }}" alt="{{ step.shot.caption }}" loading="lazy" class="rounded-xl border border-gray-200 shadow-sm w-full h-auto">
+                        <figcaption class="text-xs text-gray-500 mt-2">{{ step.shot.caption }}</figcaption>
+                    </figure>
+                    {% elif helpCenter.showPlaceholders %}
+                    <figure class="mt-4" data-screenshot-placeholder="{{ step.shot.id }}">
+                        <div class="rounded-xl border-2 border-dashed border-amber-400 bg-amber-50 p-5 text-center">
+                            <p class="text-xs font-bold tracking-wider text-amber-700 uppercase mb-1">Screenshot placeholder: {{ step.shot.id }}</p>
+                            <p class="text-sm text-amber-900">{{ step.shot.caption }}</p>
+                            <p class="text-xs text-amber-700 mt-1">Demo data only. No real serials or names.</p>
+                        </div>
+                    </figure>
+                    {% endif %}
+                    {% endif %}
+                </div>
+            </li>
+            {% endfor %}
+        </ol>
+
+        {% if content and content | trim %}
+        <div class="guide-extra mt-12 text-gray-700">
+            {{ content | safe }}
+        </div>
+        {% endif %}
+
+        <section class="mt-12 gradient-dark rounded-2xl p-8 text-center">
+            <h2 class="text-2xl font-display font-bold text-white mb-2">{{ ctaHeading or "Build your private inventory today" }}</h2>
+            <p class="text-gray-300 mb-6">{{ ctaText or "Free forever for up to 5 firearms. No credit card. Your data. Your control. Your vault." }}</p>
+            <a href="{{ registerBase | safe }}&utm_content=end" class="inline-block gradient-gold text-av-dark px-8 py-3.5 rounded-lg font-semibold hover:opacity-90 transition shadow-lg shadow-av-gold/20">Start free, up to 5 firearms</a>
+            <p class="text-sm text-gray-400 mt-4">Already have an account? <a href="https://app.arsenalvault.com/login" class="text-av-gold hover:underline">Sign in</a></p>
+        </section>
+
+        {% if faq and faq.length %}
+        <section class="guide-faq mt-14" aria-labelledby="guide-faq-heading">
+            <h2 id="guide-faq-heading" class="text-2xl font-display font-bold text-gray-900 mb-4">Common questions</h2>
+            <div class="space-y-3">
+                {% for item in faq %}
+                <details class="bg-white rounded-xl border border-gray-200 p-5 group">
+                    <summary class="flex justify-between items-center cursor-pointer font-semibold text-gray-900">{{ item.q }}<i class="bi bi-chevron-down text-av-gold group-open:rotate-180 transition"></i></summary>
+                    <div class="mt-3 text-gray-600 text-sm leading-relaxed">{{ item.a | safe }}</div>
+                </details>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        {% if related and related.length %}
+        <section class="mt-14">
+            <h2 class="text-2xl font-display font-bold text-gray-900 mb-4">Related guides</h2>
+            <div class="grid sm:grid-cols-2 gap-4">
+                {% for guide in collections.guides %}
+                {% if guide.data.slug in related %}
+                <a href="{{ guide.url }}" class="block p-5 bg-white rounded-xl border border-gray-200 hover:border-av-gold hover:shadow-md transition">
+                    <h3 class="font-semibold text-gray-900 mb-1 font-body">{{ guide.data.h1 }}</h3>
+                    <p class="text-sm text-gray-500">{{ guide.data.summary }}</p>
+                    <span class="inline-flex items-center gap-1 text-av-gold text-sm mt-2">Read guide <i class="bi bi-arrow-right"></i></span>
+                </a>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+        {% if readMore and readMore.length %}
+        <section class="mt-10">
+            <h2 class="text-lg font-semibold text-gray-900 mb-2 font-body">More reading</h2>
+            <ul class="space-y-1 text-sm">
+                {% for link in readMore %}<li><a href="{{ link.href }}" class="text-av-gold hover:underline">{{ link.label }}</a></li>
+                {% endfor %}
+            </ul>
+        </section>
+        {% endif %}
+
+        <p class="mt-12 text-sm text-gray-500 text-center">Still stuck? <a href="/contact.html" class="text-av-gold hover:underline">Contact us</a> or browse the <a href="/support.html#faq" class="text-av-gold hover:underline">FAQ</a>.</p>
+    </div>
+</main>
