@@ -10,6 +10,8 @@ Built with Eleventy and deployed as static HTML to Hostinger on every push to `m
 - `src/_includes/layouts/base.njk` - Shared page shell, metadata, analytics, styles, nav, and footer.
 - `src/_includes/partials/nav.njk` - Sitewide navigation.
 - `src/_includes/partials/footer.njk` - Sitewide footer.
+- `src/support.njk` - Help Center hub (`/support.html`), also the FAQ.
+- `src/support/*.njk` and `src/_includes/layouts/guide.njk` - Help Center guides. Each guide's steps and FAQ live in its front matter, which also feeds the HowTo and FAQ JSON-LD (`lib/guide-jsonld.js`). Screenshots: `docs/help-center-screenshots.md` and `src/_data/helpCenter.js`.
 - `src/sitemap.njk` - Generated sitemap.
 - `src/feed.njk` - Generated Atom feed.
 - `img/` and `static/` - Passthrough image assets.

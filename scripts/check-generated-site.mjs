@@ -497,6 +497,100 @@ if (!robots.includes("Disallow: /static/AV-firearm-insurance-claim-prep-checklis
   failures.push("robots.txt: claim-prep PDF is not disallowed");
 }
 
+// Help Center: hub, 7 guides, JSON-LD, links, sitemap, and screenshot placeholders.
+const helpCenter = require("../src/_data/helpCenter.js");
+const guideSlugs = [
+  "getting-started",
+  "add-a-firearm",
+  "import-firearms-from-spreadsheet",
+  "track-ammunition",
+  "share-vault-with-spouse",
+  "inventory-firearms-for-insurance",
+  "private-vault-security"
+];
+const supportSlashRule = "RewriteRule ^support/$ /support.html [R=301,L]";
+if (!htaccess.includes(supportSlashRule)) failures.push(".htaccess: missing /support/ to /support.html redirect");
+if (!(htaccess.indexOf(startSlashRule) < htaccess.indexOf(supportSlashRule) && htaccess.indexOf(supportSlashRule) < htaccess.indexOf(thanksSlashRule))) {
+  failures.push(".htaccess: /support/ redirect must sit between the /start/ rule and the generic trailing-slash rule");
+}
+const supportHub = await readFile(path.join(root, "support.html"), "utf8");
+if (!supportHub.includes('id="guides"')) failures.push("support.html: missing #guides section");
+if (!supportHub.includes('id="faq"') || !supportHub.includes('id="docs"')) failures.push("support.html: #faq or #docs anchor is gone");
+if (supportHub.includes("Collection Overview")) failures.push("support.html: still names a Collection Overview report that does not exist in the app");
+const guideTitles = new Set();
+const jsonLdOf = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+const hubLd = jsonLdOf(supportHub).find((d) => d["@type"] === "ItemList");
+if (!hubLd || hubLd.itemListElement.length !== guideSlugs.length) failures.push("support.html: guide ItemList JSON-LD is missing or the wrong length");
+for (const slug of guideSlugs) {
+  const rel = `support/${slug}.html`;
+  const canonical = `https://arsenalvault.com/${rel}`;
+  let html;
+  try {
+    html = await readFile(path.join(root, rel), "utf8");
+  } catch {
+    failures.push(`${rel}: guide was not built`);
+    continue;
+  }
+  if (!html.includes(`<link rel="canonical" href="${canonical}">`)) failures.push(`${rel}: canonical is wrong`);
+  if (!sitemap.includes(`<loc>${canonical}</loc>`)) failures.push(`sitemap.xml: missing ${canonical}`);
+  if (!supportHub.includes(`href="/${rel}"`)) failures.push(`support.html: does not link to ${rel}`);
+  const title = (html.match(/<title>([\s\S]*?)<\/title>/) || [])[1] || "";
+  if (!title || title.length > 70) failures.push(`${rel}: title is missing or over 70 characters (${title.length})`);
+  if (guideTitles.has(title)) failures.push(`${rel}: duplicate title`);
+  guideTitles.add(title);
+  const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || "";
+  if (desc.length < 80 || desc.length > 170) failures.push(`${rel}: meta description length is ${desc.length}, expected 80 to 170`);
+  if ((html.match(/<h1\b/g) || []).length !== 1) failures.push(`${rel}: expected exactly one h1`);
+  if (html.includes("\u2014")) failures.push(`${rel}: contains an em dash`);
+  let blocks = [];
+  try {
+    blocks = jsonLdOf(html);
+  } catch (error) {
+    failures.push(`${rel}: JSON-LD did not parse: ${error.message}`);
+  }
+  const howTo = blocks.find((d) => d["@type"] === "HowTo");
+  const faq = blocks.find((d) => d["@type"] === "FAQPage");
+  const crumbs = blocks.find((d) => d["@type"] === "BreadcrumbList");
+  if (!howTo || !howTo.step || howTo.step.length < 3) failures.push(`${rel}: HowTo JSON-LD is missing or has fewer than 3 steps`);
+  else {
+    const stepCount = (html.match(/<li id="step-\d+"/g) || []).length;
+    if (stepCount !== howTo.step.length) failures.push(`${rel}: ${stepCount} visible steps but ${howTo.step.length} in HowTo JSON-LD`);
+    howTo.step.forEach((step, i) => {
+      if (step.position !== i + 1 || !step.name || !step.text) failures.push(`${rel}: HowTo step ${i + 1} is incomplete`);
+      if (step.url !== `${canonical}#step-${i + 1}`) failures.push(`${rel}: HowTo step ${i + 1} url is wrong`);
+    });
+  }
+  if (!faq || !faq.mainEntity || faq.mainEntity.length < 2) failures.push(`${rel}: FAQPage JSON-LD is missing or too short`);
+  else {
+    const visibleQuestions = (html.match(/<summary [^>]*>/g) || []).length;
+    if (visibleQuestions !== faq.mainEntity.length) failures.push(`${rel}: FAQ JSON-LD does not match the visible questions`);
+  }
+  if (!crumbs || crumbs.itemListElement.length !== 3) failures.push(`${rel}: BreadcrumbList JSON-LD is missing or wrong`);
+  const utm = new RegExp(`href="https://app\\.arsenalvault\\.com/register\\?utm_source=help&utm_medium=cta&utm_campaign=${slug.replace(/-/g, "_")}&utm_content=(header|end)"`, "g");
+  if ((html.match(utm) || []).length < 2) failures.push(`${rel}: header and end register CTAs with the help UTMs are missing`);
+  const related = (html.match(/Related guides/g) || []).length;
+  if (!related) failures.push(`${rel}: no related guides block`);
+  for (const link of html.matchAll(/href="(\/support\/[^"#]+)(?:#[^"]*)?"/g)) {
+    try {
+      await stat(path.join(root, link[1]));
+    } catch {
+      failures.push(`${rel}: broken internal link ${link[1]}`);
+    }
+  }
+  const placeholders = (html.match(/data-screenshot-placeholder="/g) || []).length;
+  const shots = (html.match(/<figure class="mt-4"/g) || []).length;
+  if (helpCenter.showPlaceholders === false && placeholders) failures.push(`${rel}: placeholders are still showing but showPlaceholders is false`);
+  if (helpCenter.showPlaceholders === false && Object.keys(helpCenter.screenshots).length === 0 && shots) failures.push(`${rel}: screenshots listed without any images`);
+  if (/(?:serial|SN)[^<]{0,20}:\s*[A-Z]{2,3}\d{5,}/.test(html)) failures.push(`${rel}: looks like a real-style serial number in the copy`);
+}
+for (const [id, image] of Object.entries(helpCenter.screenshots)) {
+  try {
+    await stat(path.join(process.cwd(), image.src.replace(/^\//, "")));
+  } catch {
+    failures.push(`helpCenter.js: screenshot ${id} points at a missing file (${image.src})`);
+  }
+}
+
 if (failures.length) {
   console.error(failures.join("\n"));
   process.exit(1);

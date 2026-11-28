@@ -1,6 +1,7 @@
 const { execFileSync } = require("child_process");
 const path = require("path");
 const pluginRss = require("@11ty/eleventy-plugin-rss");
+const guideJsonLd = require("./lib/guide-jsonld");
 
 function compileTailwind() {
   const cli = require.resolve("tailwindcss/lib/cli.js");
@@ -33,6 +34,18 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addFilter("jsonLd", function(value) {
     return JSON.stringify(value, null, 2);
   });
+
+  // Help Center guides live in src/support/ and carry the "guides" tag and an
+  // "order" number. The hub (support.njk) and each guide's related links read this.
+  eleventyConfig.addCollection("guides", function(collectionApi) {
+    return collectionApi
+      .getFilteredByTag("guides")
+      .sort((a, b) => (a.data.order || 0) - (b.data.order || 0));
+  });
+  eleventyConfig.addFilter("howToJsonLd", guideJsonLd.howToJsonLd);
+  eleventyConfig.addFilter("faqJsonLd", guideJsonLd.faqJsonLd);
+  eleventyConfig.addFilter("breadcrumbJsonLd", guideJsonLd.breadcrumbJsonLd);
+  eleventyConfig.addFilter("guideListJsonLd", guideJsonLd.guideListJsonLd);
 
   eleventyConfig.addFilter("readableDate", function(value) {
     const date = new Date(value);
