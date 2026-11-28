@@ -1,0 +1,83 @@
+---
+layout: layouts/guide.njk
+permalink: "support/import-firearms-from-spreadsheet.html"
+slug: "import-firearms-from-spreadsheet"
+order: 3
+tags: ["guides"]
+date: 2026-11-27
+lastmod: "2026-11-27"
+updated: "November 27, 2026"
+title: "Import a Gun Inventory from CSV or Excel | Arsenal Vault"
+description: "Move your firearm spreadsheet into Arsenal Vault with the CSV template. Column rules, common errors, and how the preview and confirm step works."
+canonical: "https://arsenalvault.com/support/import-firearms-from-spreadsheet.html"
+ogType: "article"
+ogTitle: "Import a Gun Inventory from CSV or Excel"
+ogDescription: "Use the CSV template to bring your firearm spreadsheet into Arsenal Vault. Preview every row before anything is saved."
+ogImage: "https://arsenalvault.com/img/av-shield-512.png"
+bodyClass: "bg-gray-50"
+h1: "Import your firearm inventory from a spreadsheet"
+shortName: "Import from a spreadsheet"
+summary: "Use the CSV template to bring in an Excel or Google Sheets list."
+icon: "bi-file-earmark-spreadsheet"
+plan: "All plans"
+intro: "Already keep your collection in Excel or Google Sheets? Import it as a CSV file instead of retyping. You preview every row first, and nothing is saved until you confirm."
+before:
+  - "Your spreadsheet, one firearm per row."
+  - "A Free account holds 5 firearms. See the Free limit note in step 6 before importing more."
+steps:
+  - title: "Download the firearms template"
+    body: |-
+      <p>Open <strong>Settings &gt; Import Data &gt; Import CSV</strong>. On the <strong>CSV Import</strong> page, find the <strong>Firearms</strong> box and click <strong>Download Template</strong>. You get <code>firearms_import_template.csv</code> with one example row.</p>
+      <p>On an empty vault, the dashboard's <strong>Bring in your existing list</strong> card has the same template link.</p>
+    shot:
+      id: "im-01-import-page"
+      caption: "The CSV Import page with the Firearms, Ammunition, Accessories, and Parts boxes, each with Download Template and Upload."
+  - title: "Match your columns to the template"
+    body: |-
+      <p>The template columns are:</p>
+      <p><code>name</code>, <code>manufacturer</code>, <code>model</code>, <code>serial_number</code>, <code>caliber</code>, <code>firearm_type</code>, <code>condition</code>, <code>barrel_length</code>, <code>finish</code>, <code>purchase_date</code>, <code>purchase_price</code>, <code>purchased_from</code>, <code>appraised_value</code>, <code>realized_value</code>, <code>storage_location</code>, <code>is_class_iii</code>, <code>is_curio_relic</code>, <code>is_competition</code>, <code>is_non_lethal</code>, <code>status</code>, <code>notes</code></p>
+      <p>Paste your data under these headings, or rename your own headings to match. Heading case does not matter.</p>
+    shot:
+      id: "im-02-template-open"
+      caption: "The template open in a spreadsheet app with three demo rows (fake names and DEMO- serials)."
+  - title: "Follow the column rules"
+    body: |-
+      <ul>
+        <li><code>name</code> is required on every row. The file must have a <code>name</code> column.</li>
+        <li><code>purchase_date</code> must look like <code>2024-01-15</code> (year-month-day).</li>
+        <li><code>purchase_price</code>, <code>appraised_value</code>, and <code>realized_value</code> must be plain numbers such as <code>549.99</code>. No dollar sign and no commas.</li>
+        <li><code>is_class_iii</code>, <code>is_curio_relic</code>, <code>is_competition</code>, and <code>is_non_lethal</code> take <code>0</code>, <code>1</code>, <code>true</code>, or <code>false</code>.</li>
+        <li>If you include a <code>status</code> column, fill it in on every row with a value the app uses: In Stock, Sold, or Stolen. A blank status can leave a firearm out of your In Stock counts.</li>
+      </ul>
+      <p>Photos and documents cannot be imported. Attach them to each firearm afterwards. See <a href="/support/add-a-firearm.html">how to add a firearm</a>.</p>
+  - title: "Save the file as CSV"
+    body: |-
+      <p>In Excel or Google Sheets choose <strong>Save as</strong> or <strong>Download</strong> and pick CSV. In Excel, <strong>CSV UTF-8 (Comma delimited)</strong> is the safest choice. The file name must end in <code>.csv</code>. An <code>.xlsx</code> file is rejected.</p>
+  - title: "Upload and review the preview"
+    body: |-
+      <p>Back on the <strong>CSV Import</strong> page, under <strong>Firearms</strong> click to choose your file, then click <strong>Upload</strong>.</p>
+      <p>If every row is valid, the <strong>Import Preview - Firearms</strong> page says <em>Found N firearms ready to import</em> and shows a table of the rows. If something is wrong, you see <strong>Validation Errors</strong> with row numbers, such as <em>Row 4: purchase_date must be in YYYY-MM-DD format</em>. Fix the file and upload it again. Row 1 is your heading row, so the first firearm is row 2.</p>
+    shot:
+      id: "im-03-preview"
+      caption: "Import Preview - Firearms with three demo rows and the Confirm Import (3 items) button."
+  - title: "Confirm the import"
+    body: |-
+      <p>Click <strong>Confirm Import (N items)</strong>. You see <em>Successfully imported N firearms</em> and land on your firearms list. Click <strong>Cancel</strong> instead to import nothing.</p>
+      <p>Import does not check for duplicates. Import a file once, and if you need to add more, import only the new rows.</p>
+  - title: "Know the Free limit"
+    body: |-
+      <p>On a Free account the import is not cut off at 5 firearms, but only your 5 oldest firearms stay editable. Newer ones show <strong>Upgrade to Edit</strong> until you move to a paid plan. If you only want to import a few, trim your file to 5 rows first.</p>
+faq:
+  - q: "Can I import ammunition, accessories, and parts too?"
+    a: "Yes. The same CSV Import page has an Ammunition, Accessories, and Parts box, each with its own template. Ammunition needs a <code>caliber</code> column and accessories can link to a firearm through <code>firearm_serial_number</code>. See <a href=\"/support/track-ammunition.html\">how to track ammunition</a> for the ammunition columns."
+  - q: "Does the importer take .xlsx files?"
+    a: "No. Export your sheet as CSV first. The file name must end in .csv."
+  - q: "Why was a row rejected?"
+    a: "The Validation Errors list names the row and the problem, for example a missing name, a date not in year-month-day format, or a price that is not a plain number."
+related: ["add-a-firearm", "track-ammunition", "getting-started"]
+readMore:
+  - href: "/blog/import-from-spreadsheet.html"
+    label: "How to Import Your Firearm Data from a Spreadsheet (planning and cleanup tips)"
+  - href: "/blog/spreadsheets-vs-apps.html"
+    label: "Spreadsheets vs. a firearm inventory app"
+---

@@ -1,0 +1,81 @@
+---
+layout: layouts/guide.njk
+permalink: "support/track-ammunition.html"
+slug: "track-ammunition"
+order: 4
+tags: ["guides"]
+date: 2026-11-27
+lastmod: "2026-11-27"
+updated: "November 27, 2026"
+title: "How to Track Ammunition Inventory by Caliber | Arsenal Vault"
+description: "Track ammo by caliber, grain, and load: quantities, cost per round, low-stock alerts, and range-day deductions. A step-by-step guide."
+canonical: "https://arsenalvault.com/support/track-ammunition.html"
+ogType: "article"
+ogTitle: "How to Track Ammunition Inventory by Caliber"
+ogDescription: "Log ammo by caliber and load, watch low stock, and keep counts current after range days."
+ogImage: "https://arsenalvault.com/img/av-shield-512.png"
+bodyClass: "bg-gray-50"
+h1: "Track your ammunition inventory"
+shortName: "Track ammunition"
+summary: "Log ammo by caliber and load, spot low stock, and update counts."
+icon: "bi-box"
+plan: "All plans"
+intro: "Know what you have on the shelf without counting boxes. Log each load once, keep the round count current, and see what is running low."
+before:
+  - "A rough count per load. Exact is best, but you can fix it later."
+  - "Optional: what you paid, so cost per round and total value are filled in."
+steps:
+  - title: "Open the Add Ammunition form"
+    body: |-
+      <p>In the top menu choose <strong>Ammunition &gt; Add Ammunition</strong>, or click <strong>Add Ammunition</strong> on the dashboard.</p>
+    shot:
+      id: "am-01-add-form"
+      caption: "The Add Ammunition form with a demo load filled in: 9mm, Federal, 115 grain, FMJ, 500 rounds."
+  - title: "Describe the load"
+    body: |-
+      <p>Under <strong>Basic Information</strong>:</p>
+      <ul>
+        <li><strong>Caliber</strong>, required, for example 9mm or .45 ACP</li>
+        <li><strong>Manufacturer</strong>, <strong>Grain</strong>, and <strong>Bullet Type</strong> (FMJ, JHP, and so on)</li>
+        <li><strong>Quantity (Rounds)</strong>, required, a whole number from 0 up</li>
+      </ul>
+      <p>Keep one entry per distinct load. Federal 115 grain FMJ and Federal 124 grain JHP in the same caliber are two entries, so counts and costs stay accurate.</p>
+  - title: "Add what you paid, then save"
+    body: |-
+      <p>Under <strong>Purchase Information</strong> you can set <strong>Purchase Date</strong>, <strong>Total Purchase Price ($)</strong>, <strong>Cost per Round ($)</strong>, and <strong>Purchased From</strong>, plus <strong>Notes</strong>. Click <strong>Save Ammunition</strong>.</p>
+      <p>The list multiplies cost per round by quantity to show a total value, so fill in Cost per Round if you want that column.</p>
+  - title: "Read your ammunition list"
+    body: |-
+      <p>Open <strong>Ammunition &gt; View All</strong>. The table shows <strong>Caliber</strong>, <strong>Manufacturer</strong>, <strong>Grain / Type</strong>, <strong>Tags</strong>, <strong>Quantity</strong>, <strong>Cost per Round</strong>, <strong>Purchase Price</strong>, and <strong>Total Value</strong>. Use <strong>Columns</strong> to hide or show columns, filter by purchase date range, or click <strong>Export CSV</strong>.</p>
+    shot:
+      id: "am-02-list"
+      caption: "Ammunition list with three demo loads, the Columns button, and Export CSV."
+  - title: "Keep counts current"
+    body: |-
+      <p>To correct a count, click the pencil on that row and change <strong>Quantity (Rounds)</strong>, then save.</p>
+      <p>On Basic, Pro, and Ultimate you can log range days and take the rounds out for you. Open <strong>Shooting &gt; Add Activity</strong>. In <strong>Firearms &amp; Ammunition</strong> choose the firearm and the ammunition, enter <strong>Rounds Fired</strong>, and tick <strong>Deduct from inventory</strong>. If you try to deduct more than you have, the app warns you and leaves the count alone.</p>
+      <p>Shooting is not part of a Free account.</p>
+    shot:
+      id: "am-03-shooting-deduct"
+      caption: "Add Activity form, Firearms & Ammunition section, with Rounds Fired and Deduct from inventory ticked (demo data)."
+  - title: "Watch for low stock"
+    body: |-
+      <p>The <strong>Dashboard</strong> shows a <strong>Low Stock Ammunition</strong> panel listing every load under 100 rounds, with a <strong>View All Low Stock</strong> link. The 100-round line is fixed for now. Dashboard tiles also show your total rounds and number of ammo types.</p>
+    shot:
+      id: "am-04-low-stock"
+      caption: "Dashboard Low Stock Ammunition panel with two demo loads under 100 rounds."
+  - title: "Print or export it"
+    body: |-
+      <p>Open <strong>Reports</strong> and use <strong>Ammunition Inventory &gt; Generate PDF</strong> for a printable list by caliber with quantities, manufacturers, and cost per round, or <strong>Ammunition CSV</strong> for a spreadsheet. Both work on every plan.</p>
+faq:
+  - q: "Can I import my ammo list from a spreadsheet?"
+    a: "Yes. On Settings &gt; Import Data &gt; Import CSV, use the Ammunition box. The columns are caliber, manufacturer, grain, bullet_type, quantity, purchase_date, purchase_price, cost_per_round, storage_location, and notes. Only caliber is required, and quantity should be a whole number. See <a href=\"/support/import-firearms-from-spreadsheet.html\">the import guide</a> for the steps."
+  - q: "Is ammunition tracking free?"
+    a: "Yes. Ammunition entries have no cap on any plan, including Free. Logging range days that deduct rounds needs Basic or higher."
+  - q: "Can I change the low-stock level?"
+    a: "Not yet. The dashboard flags any load under 100 rounds."
+related: ["add-a-firearm", "import-firearms-from-spreadsheet", "inventory-firearms-for-insurance"]
+readMore:
+  - href: "/blog/ammo-inventory-management.html"
+    label: "Ammunition Inventory Management: Tracking What You Shoot"
+---
