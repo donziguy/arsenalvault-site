@@ -32,6 +32,8 @@ RewriteRule ^static/AV-firearm-insurance-claim-prep-checklist\.pdf$ - [F,L]
 # The clean-URL rule below would rewrite "page/" to "page/.html" and 500.
 # /start/ goes to its canonical /start; other pages go to the .html URL.
 RewriteRule ^start/$ /start [R=301,L,QSA]
+# /support/ is a real directory (guides live there). Send it to the Help Center hub instead of a 403.
+RewriteRule ^support/$ /support.html [R=301,L]
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{DOCUMENT_ROOT}/$1.html -f
 RewriteRule ^(.+)/$ /$1.html [R=301,L,QSA]
