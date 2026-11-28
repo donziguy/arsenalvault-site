@@ -12,6 +12,6 @@
  * docs/help-center-screenshots.md.
  */
 module.exports = {
-  showPlaceholders: true,
+  showPlaceholders: false,
   screenshots: {}
 };
