@@ -1,0 +1,99 @@
+---
+layout: layouts/guide.njk
+permalink: "support/private-vault-security.html"
+slug: "private-vault-security"
+order: 7
+tags: ["guides"]
+date: 2026-11-27
+lastmod: "2026-11-27"
+updated: "November 27, 2026"
+title: "Secure Your Firearm Inventory: 2FA and Private Vault | Arsenal Vault"
+description: "Lock down your online firearm inventory: strong password, two-factor login, backups, and the optional Private Vault passphrase that only you hold."
+canonical: "https://arsenalvault.com/support/private-vault-security.html"
+ogType: "article"
+ogTitle: "Secure Your Firearm Inventory: 2FA and Private Vault"
+ogDescription: "Set a strong password, turn on two-factor login, download a backup, and decide whether Private Vault is right for you."
+ogImage: "https://arsenalvault.com/img/av-shield-512.png"
+bodyClass: "bg-gray-50"
+h1: "Private Vault and security basics"
+shortName: "Private Vault and security"
+summary: "Strong password, two-factor login, backups, and the optional Private Vault."
+icon: "bi-shield-lock"
+plan: "All plans"
+intro: "Your inventory is sensitive, so the account that holds it should be hard to get into. These steps take about 15 minutes. The last one, Private Vault, is optional and has real trade-offs. Read it before you turn it on."
+before:
+  - "An authenticator app on your phone, such as Google Authenticator, Authy, or 1Password."
+  - "A place to write things down offline, such as a safe, for any recovery phrase."
+steps:
+  - title: "Know the baseline"
+    body: |-
+      <p>Every cloud account already uses its own encrypted vault storage, and traffic runs over HTTPS. Your inventory data is never sold or used for advertising. For the full picture, read the <a href="/security.html">security page</a>.</p>
+  - title: "Set a strong, unique password"
+    body: |-
+      <p>Click your username in the top-right, choose <strong>My Profile</strong>, and find <strong>Change Password</strong>. Enter your <strong>Current Password</strong>, a <strong>New Password</strong>, and <strong>Confirm New Password</strong>, then click <strong>Update Password</strong>.</p>
+      <p>The rule is 12 or more characters with an uppercase letter, a lowercase letter, a number, and a symbol. Use a password you use nowhere else. A password manager makes that easy.</p>
+    shot:
+      id: "sec-01-profile-password"
+      caption: "My Profile page with the Change Password card. Leave fields empty or masked."
+  - title: "Turn on two-factor login"
+    body: |-
+      <p>On <strong>My Profile</strong>, under <strong>Two-Factor Authentication</strong>, click <strong>Enable 2FA</strong>. Scan the QR code with your authenticator app. If you cannot scan it, use <strong>Enter key manually</strong>. Then type the 6-digit code under <strong>Authentication Code</strong> and click <strong>Enable Two-Factor Authentication</strong>.</p>
+      <p>From then on, signing in needs your password and a code from your app. If you lose your phone, the login screen can send a backup code to your registered email, so keep that email address current under <strong>Change Email</strong>.</p>
+    shot:
+      id: "sec-02-mfa-setup"
+      caption: "Enable Two-Factor Authentication page showing the QR code area and the code field. Blur or replace the QR code and the manual key."
+  - title: "Download a backup"
+    body: |-
+      <p>Go to <strong>Settings &gt; Backup &amp; Restore &gt; Backup</strong> and click <strong>Download Backup</strong>. The ZIP holds all your data and photos. Store it somewhere offline. Full backup is available on every plan.</p>
+      <p>Be careful with <strong>Restore Backup</strong>. It replaces all current vault data. Only the vault owner can back up or restore.</p>
+  - title: "Decide whether you want Private Vault"
+    body: |-
+      <p>Private Vault is optional, and it is a trade. Your vault key is wrapped with a passphrase only you know. When the vault is locked, Arsenal Vault cannot read it. In return:</p>
+      <ul>
+        <li>If you lose both your unlock passphrase and your recovery phrase, your data is gone for good. Support cannot recover it.</li>
+        <li>An account password reset does not recover the key.</li>
+        <li>Vault sharing is disabled while it is on, so you cannot invite a spouse or co-owner. See <a href="/support/share-vault-with-spouse.html">vault members</a>.</li>
+        <li>It works in the cloud app, not in the desktop app.</li>
+        <li>It is included with Ultimate. On Basic and Pro it is an add-on. See <a href="/pricing.html">pricing</a>.</li>
+      </ul>
+      <p>While the vault is unlocked and you are using it, Arsenal Vault processes your data to run features. Private Vault protects locked data. We do not claim absolute zero-knowledge during active use.</p>
+      <p>If sharing with family matters more to you than a user-held key, skip this step.</p>
+  - title: "Enable Private Vault"
+    body: |-
+      <p>Go to <strong>Settings &gt; Private Vault &gt; Manage Private Vault</strong> and click <strong>Enable Private Vault</strong>. The form asks for:</p>
+      <ul>
+        <li><strong>Unlock passphrase</strong> (at least 12 characters), typed twice</li>
+        <li>A <strong>recovery phrase</strong>. Choose <strong>Use generated phrase</strong> or <strong>I will provide my own</strong> (8 or more words, or 16 or more characters). Write it down offline first.</li>
+        <li><strong>Idle lock (minutes)</strong>, how long before the vault locks itself</li>
+        <li>Two checkboxes confirming you saved the recovery phrase and that lost keys mean permanent data loss</li>
+      </ul>
+      <p>Click <strong>Re-encrypt &amp; Enable Private Vault</strong>. Your vault is re-encrypted, so give it time to finish.</p>
+    shot:
+      id: "sec-03-private-vault-enable"
+      caption: "Enable Private Vault form with fake passphrase fields (masked) and the generated recovery phrase area blurred."
+  - title: "Lock, unlock, and go back if you need to"
+    body: |-
+      <p>On the <strong>Private Vault</strong> page you see <em>Status: Unlocked</em> or <em>Locked</em>. Use <strong>Lock now</strong> to seal it, and <strong>Unlock</strong> with your passphrase to use it again. The vault also locks itself after the idle time you set.</p>
+      <p>To leave, unlock the vault first, then click <strong>Return to managed keys</strong>, enter your account password, and confirm. Your data is re-encrypted under a server-managed key, your old passphrase and recovery phrase stop working, and a paid Private Vault add-on is canceled. You cannot cancel the add-on while Private Vault is still on.</p>
+    shot:
+      id: "sec-04-private-vault-status"
+      caption: "Private Vault page showing Status: Unlocked with the Lock now button and the Return to managed keys section."
+  - title: "Review who has access and what happened"
+    body: |-
+      <p>Open <strong>Vault Access</strong> from your username menu to see members and revoke anyone who no longer needs access. <strong>Settings &gt; Activity Log &gt; View Activity</strong> shows your inventory activity history.</p>
+faq:
+  - q: "Can Arsenal Vault read my inventory?"
+    a: "Cloud vaults are encrypted at rest, and your data is never sold or used for advertising. With Private Vault on and the vault locked, we cannot read it without your key. While you are signed in and unlocked, the app has to process your data to work."
+  - q: "What if I forget my Private Vault passphrase?"
+    a: "Use your recovery phrase. If you lose both, nobody can recover the vault. Account password reset does not help."
+  - q: "Does Private Vault work with vault members?"
+    a: "No. Vault sharing is disabled while Private Vault is on."
+  - q: "Is the password rule changing?"
+    a: "No. It stays at 12 or more characters with an uppercase letter, a lowercase letter, a number, and a symbol."
+related: ["share-vault-with-spouse", "getting-started", "inventory-firearms-for-insurance"]
+readMore:
+  - href: "/security.html#private-vault"
+    label: "Security page: how Private Vault works"
+  - href: "/blog/desktop-vs-cloud.html"
+    label: "Desktop vs. Cloud: which is right for you"
+---
